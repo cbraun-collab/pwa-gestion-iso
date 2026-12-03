@@ -28,12 +28,12 @@
   window.ISO_TOKEN = token;
 
   var estilos =
-    '#iso-acceso{position:fixed;inset:0;z-index:99999;background:rgba(0,59,73,.96);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Arial,sans-serif}' +
-    '#iso-acceso .caja{background:#fff;border-radius:14px;max-width:380px;width:100%;padding:28px 24px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.3)}' +
-    '#iso-acceso img{height:56px;margin-bottom:10px}' +
-    '#iso-acceso h2{margin:0 0 6px;color:#003B49;font-size:20px}' +
-    '#iso-acceso p{margin:0 0 18px;color:#4A6068;font-size:14px;line-height:1.4}' +
-    '#iso-acceso .aviso{color:#CF4520;font-size:13px;margin-top:14px}' +
+    '#iso-acceso{position:fixed;inset:0;z-index:99999;background:#F3F4F6;display:flex;align-items:center;justify-content:center;padding:16px;font-family:Segoe UI,system-ui,Arial,sans-serif}' +
+    '#iso-acceso .caja{background:#fff;border:1px solid #E5E7EB;border-top:4px solid #CF4520;border-radius:10px;max-width:380px;width:100%;padding:26px 24px;text-align:center;box-shadow:0 4px 16px rgba(17,24,39,.08)}' +
+    '#iso-acceso img{height:52px;margin-bottom:10px}' +
+    '#iso-acceso h2{margin:0 0 6px;color:#003B49;font-size:19px;font-weight:600}' +
+    '#iso-acceso p{margin:0 0 18px;color:#6B7280;font-size:14px;line-height:1.4}' +
+    '#iso-acceso .aviso{color:#CF4520;background:#FDE3D8;border-radius:6px;padding:8px 10px;font-size:13px;margin-top:14px}' +
     '#iso-acceso .btn{display:flex;justify-content:center;min-height:44px}' +
     '#iso-sesion{position:fixed;right:10px;bottom:10px;z-index:9999;background:#003B49;color:#fff;font:12px Arial,sans-serif;border-radius:999px;padding:6px 12px;opacity:.85}' +
     '#iso-sesion a{color:#fff;margin-left:8px;text-decoration:underline;cursor:pointer}';
@@ -57,7 +57,7 @@
         auto_select: true
       });
       google.accounts.id.renderButton(document.getElementById('iso-boton'),
-        { theme: 'filled_blue', size: 'large', text: 'signin_with', shape: 'pill', locale: 'es' });
+        { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill', locale: 'es' });
     };
     s.onerror = function () {
       document.getElementById('iso-boton').innerHTML = '<span class="aviso">No se pudo cargar el inicio de sesión de Google. Revisa tu conexión.</span>';
