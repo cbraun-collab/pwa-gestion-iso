@@ -51,6 +51,19 @@
   .replicar-grid{display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:6px;}
   .check-inline{display:flex; align-items:center; gap:7px; font-size:12.8px; font-weight:400; color:#3F4E52; margin:0;}
   .check-inline input{width:auto; margin:0;}
+
+  /* ===== Estilo tipo Defontana (como Compras, Inventario, EPP, Rendición y RDI; 3-dic-2026) ===== */
+  :root{--durazno:#FBC3AE; --durazno-2:#FDE3D8; --gris-f:#F3F4F6; --gris-b:#E5E7EB; --gris-t:#6B7280;}
+  body{background:var(--gris-f);}
+  header{background:#fff; color:var(--teal); border-bottom:1px solid var(--gris-b);}
+  header .back{color:var(--orange); opacity:1;}
+  header .code-pill, .header-badge{background:var(--durazno-2); border:1px solid var(--durazno); color:var(--orange);}
+  .brand-text p{color:var(--gris-t); opacity:1;}
+  .brand-mark{height:56px;}
+  .header-logo{height:40px;}
+  .tab-btn.active{color:var(--orange); background:var(--durazno-2); border-bottom-color:var(--orange);}
+  .panel{border:none; border-radius:10px; box-shadow:0 1px 3px rgba(0,0,0,.08);}
+  table th, thead th{background:var(--durazno); color:var(--teal);}
 </style>
 <script src="auth.js"></script>
 </head>
@@ -58,7 +71,7 @@
 
 <header>
   <div class="header-inner">
-    <img src="logo-senercom.png" alt="Senercom" class="header-logo">
+    <img src="logo.png" alt="Senercom" class="header-logo">
     <a class="back" href="index.html">&larr; Inicio</a>
     <h1>Balance Scorecard</h1>
     <span class="code-pill mono">DOC-SGC-006</span>

@@ -42,7 +42,7 @@
     if (document.getElementById('iso-acceso')) return;
     var st = document.createElement('style'); st.textContent = estilos; document.head.appendChild(st);
     var d = document.createElement('div'); d.id = 'iso-acceso';
-    d.innerHTML = '<div class="caja"><img src="logo-senercom.png" alt="SENERCOM">' +
+    d.innerHTML = '<div class="caja"><img src="logo.png" alt="SENERCOM">' +
       '<h2>Gerencia · Gestión Integrada ISO</h2>' +
       '<p>Acceso restringido. Inicia sesión con tu cuenta de Google autorizada.</p>' +
       '<div class="btn" id="iso-boton"></div>' +
