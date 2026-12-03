@@ -285,6 +285,20 @@
 </div>
 
 <script>
+  // Llamadas al backend sin cookies (3-dic-2026). El JSONP clásico (<script src>) manda las
+  // cookies de Google y, con una cuenta de Google abierta, Google redirigía la llamada y
+  // fallaba. Se descarga la respuesta con fetch sin cookies y se entrega al mismo callback.
+  function cargarSinCookies_(script) {
+    var src = script.src;
+    var cb = new URL(src).searchParams.get('callback');
+    script.removeAttribute('src');
+    document.body.appendChild(script); // queda inerte; el callback lo quita como antes
+    fetch(src, { credentials: 'omit' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(function (t) { window[cb](JSON.parse(t.slice(t.indexOf('(') + 1, t.lastIndexOf(')')))); })
+      .catch(function (e) { console.error('Backend ISO:', e); alert('No se pudo conectar con el servidor: ' + e.message); });
+  }
+
   // ---- Tablas oficiales extraídas de DOC-SGC-010 ----
   const TABLA_PROB_RIESGO = [
     { n: 1, lbl: 'Muy Baja', desc: 'Insignificante, sucede sólo en escenarios excepcionales. Nunca o no se ha presentado en los últimos 5 años.' },
@@ -418,7 +432,7 @@
     };
     const script = document.createElement('script');
     script.src = url + (url.indexOf('?') === -1 ? '?' : '&') + 'callback=' + callbackName;
-    document.body.appendChild(script);
+    cargarSinCookies_(script);
   }
 
   function cargarTodo() {

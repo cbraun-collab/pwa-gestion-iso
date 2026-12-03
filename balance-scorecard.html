@@ -189,6 +189,20 @@
 </main>
 
 <script>
+  // Llamadas al backend sin cookies (3-dic-2026). El JSONP clásico (<script src>) manda las
+  // cookies de Google y, con una cuenta de Google abierta, Google redirigía la llamada y
+  // fallaba. Se descarga la respuesta con fetch sin cookies y se entrega al mismo callback.
+  function cargarSinCookies_(script) {
+    var src = script.src;
+    var cb = new URL(src).searchParams.get('callback');
+    script.removeAttribute('src');
+    document.body.appendChild(script); // queda inerte; el callback lo quita como antes
+    fetch(src, { credentials: 'omit' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(function (t) { window[cb](JSON.parse(t.slice(t.indexOf('(') + 1, t.lastIndexOf(')')))); })
+      .catch(function (e) { console.error('Backend ISO:', e); alert('No se pudo conectar con el servidor: ' + e.message); });
+  }
+
   const APP_URL = 'https://script.google.com/macros/s/AKfycbzCquDf6sVRaGePNemoq1CMlZN9wdivpRmCw7omiSkgHiIcWIcf8jhC5t9Lc01UhMt7hw/exec';
   const APP_KEY = window.ISO_TOKEN || ''; // sesión de Google (auth.js), ya no una clave fija
   const TABLA = 'Balance_Scorecard';
@@ -236,7 +250,7 @@
     window[name] = function (data) { cb(data); delete window[name]; document.body.removeChild(script); };
     const script = document.createElement('script');
     script.src = url + (url.indexOf('?') === -1 ? '?' : '&') + 'callback=' + name;
-    document.body.appendChild(script);
+    cargarSinCookies_(script);
   }
 
   function listar() {
